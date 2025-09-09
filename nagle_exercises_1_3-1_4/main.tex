@@ -1,0 +1,35 @@
+\documentclass{article}
+
+%\def\TemplatePath{./}
+\def\TemplatePath{~/.local/share/latex/} 
+
+\usepackage{unal-template}
+    \usepackage{unal-template-calculus}
+
+\usepackage{siunitx}
+
+\def\MyClass{Cálculo de Ecuaciones Diferenciales Ordinarias}
+\def\MyTitle{Ejercicios Libro \emph{Nagle}}
+\def\MyAuthor{Martín Steven Hernández Ortiz}
+\def\MyEmail{mahernandezor@unal.edu.co}
+\def\MyDate{\today}
+
+\begin{document}
+    \maketitle
+    \begin{enumerate}
+        \setcounter{enumi}{9}
+        \input{./pt1_3_10.tex}
+        \setcounter{enumi}{13}
+        \emph{En los problemas 11 a 16, trace las isóclinas con sus marcadores de dirección y bosqueje varias curvas solución, 
+        incluyendo la curva que satisface las condiciones iniciales dadas.} \\
+        \input{./pt1_3_14.tex}
+        \setcounter{enumi}{15}
+        \input{./pt1_3_16.tex}
+    \end{enumerate}
+    \begin{enumerate}
+        \setcounter{enumi}{5}
+        \input{pt1_4_6.tex}
+        \setcounter{enumi}{15}
+        \input{pt1_4_16.tex}
+    \end{enumerate}
+\end{document}

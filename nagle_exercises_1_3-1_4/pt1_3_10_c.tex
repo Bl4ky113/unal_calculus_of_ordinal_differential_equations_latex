@@ -1,0 +1,24 @@
+\item \(\fder[y]{x} = \sin{x} \sin{y}\) \\
+    Primero, note que la ecuación diferencial ordinal no es lineal y es de primer orden.
+    También, que se puede separar, así podiendo obtener una solución.
+    \[
+        \begin{aligned}
+            \fder[y]{x} = \sin{x} \sin{y} 
+                &\Rightarrow \int \frac{dy}{\sin{y}} = \int \sin{x}dx \\
+                &\Rightarrow \int \csc{y}dy = -\cos{x} \\
+                &\Rightarrow \int \csc{y}dy = -\cos{x} + \fintc \\
+                &\Rightarrow \flna{\csc{y} - \cot{y}} = -\cos{x} + \fintc \\
+                &\Rightarrow \flna{\ftan{\frac{y}{2}}} = -\cos{x} + \fintc \\
+                &\Rightarrow \ftan{\frac{y}{2}} = \fintc e^{-\cos{x}} \\
+                &\Rightarrow y = 2\farctan{\fintc e^{-\cos{x}}}
+        \end{aligned}
+    \]
+    Donde podemos tomar varios valores de \(\fintc\) y poder graficar 
+    varias soluciones para nuestra \emph{EDO}.
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.2\textheight
+        ]{./src/pt1_3_10_c.png}
+        \caption{Gráfica del campo de direcciones de $\frac{dy}{dx} = \sin{x} \sin{y}$ con algunas soluciones}
+    \end{figure}

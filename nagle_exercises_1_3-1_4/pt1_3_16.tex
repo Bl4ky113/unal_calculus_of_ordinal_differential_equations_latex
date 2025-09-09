@@ -1,0 +1,77 @@
+\item \(\fder[y]{x} = x + 2y\); \(\ffunc{y}{0} = 1\). \\
+    Note que esta ecuación diferencial ordinal es de primer grado y lineal. Y además la podemos llevar a 
+    la forma canónca, \(\fder[y]{x} + \ffunc{P}{x}y = \ffunc{Q}{x}\),
+    donde \(\ffunc{P}{x} = -2, \ffunc{Q}{x} = x\). (Dado que no hemos visto este método oficialmente).
+    Luego podemos tomar esta forma y llevarla a
+    \[
+        \begin{aligned}
+            \fder[y]{x} + \ffunc{P}{x}y = \ffunc{Q}{x}
+                &\Rightarrow \ffunc{\mu}{x}\fder[y]{x} + \ffunc{\mu}{x}\ffunc{P}{x}y = \ffunc{\mu}{x}\ffunc{Q}{x} \\
+                \text{De tal forma que: }
+                &\phantom{\Rightarrow} 
+                    \ffunc{\mu}{x}\fder[y]{x} + \ffunc{\mu}{x}\ffunc{P}{x}y
+                    = \fderop{x}{\ffunc{\mu}{x} \cdot y}
+                    = \ffunc{\mu}{x}\fder[y]{x} + \ffunc{\mu'}{x} \cdot y \\
+                \text{Para que esto se cumpla se debe tener que:}
+                &\phantom{\Rightarrow}
+                    \mu' = \mu \cdot P \\
+                &\Rightarrow \fder[\mu]{x} = \mu \cdot P \\
+                &\Rightarrow \frac{d\mu}{\mu} = P \cdot dx 
+                    \Rightarrow \int \frac{d\mu}{\mu} = \int \ffunc{P}{x} dx 
+                    \Rightarrow \flna{\mu} = \int \ffunc{P}{x} dx \\
+                &\Rightarrow \mu = e^{\int \ffunc{P}{x} dx} \\
+                \text{Luego, con alguna elección de \(\mu\)~\footnote{Puede variar según la constante de la integral de \(P\)}, tenemos}
+                &\phantom{\Rightarrow}
+                    \fderop{x}{\ffunc{\mu}{x} \cdot y}
+                    = \ffunc{\mu}{x}\ffunc{Q}{x} \\
+                \text{Concluyendo que}
+                &\Rightarrow \ffunc{y}{x} = \frac{\int \ffunc{\mu}{x}\ffunc{Q}{x}dx + \fintc}{\ffunc{\mu}{x}}
+        \end{aligned}
+    \]
+    Entonces si obtenemos una \(\mu\) tal que para todo 
+    \(x \in \text{Dom}\left(\mu\right), \ffunc{\mu}{x} \neq 0\), podremos obtener una solución, \(y\).
+    \[
+        \mu = e^{\int \ffunc{P}{x} dx} 
+            \Rightarrow \int \ffunc{P}{x}dx = -2\int dx = -2x + \fintc
+            \Rightarrow \mu = e^{-2x}
+    \]
+    \[
+        \begin{aligned}
+            \ffunc{y}{x} 
+            &= \frac{\int \ffunc{\mu}{x}\ffunc{Q}{x}dx + \fintc}{\ffunc{\mu}{x}} \\
+            &= \frac{\int xe^{-2x}dx + \fintc}{e^{-2x}}
+        \end{aligned}
+    \]
+    Sean \(u = x, dv = e^{-2x}dx\); entonces \(du = 1, v = -\frac{e^{-2x}}{2}\); Luego
+    \[
+        \begin{aligned}
+            &\phantom{=} 
+                \frac{-\frac{xe^{-2x}}{2} + \frac{1}{2}\int e^{-2x}dx + \fintc}{e^{-2x}} \\
+            &= \frac{-\frac{xe^{-2x}}{2} + \frac{e^{-2x}}{4} + \fintc}{e^{-2x}} \\
+            &= -\frac{x}{2} + \frac{1}{4} + \fintc e^{2x}
+        \end{aligned}
+    \]
+    Entonces, ahora con esta solución veamos la función y constante del \emph{P.V.I},
+    \[
+        \begin{aligned}
+            y(0) = -1
+            \Rightarrow
+                -1 = -\frac{0}{2} + \frac{1}{4} + \fintc e^{0}
+            \Rightarrow
+                -\frac{5}{4} = \fintc 
+            \Rightarrow
+                y(x) = -\frac{x}{2} + \frac{1}{4} + \frac{5}{4}e^{2x}
+        \end{aligned}
+    \]
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.25\textheight
+        ]{./src/pt1_3_16.png}
+        \caption{Gráfica de la \emph{EDO} $\frac{dy}{dx} = x + 2y$; 
+            en negro el campo de direcciones;
+            en verde la recta solución del \emph{P.V.I} dado; 
+            en azul otras rectas soluciones de la \emph{EDO};
+            en naranja isóclinas de la \emph{EDO}.
+        }
+    \end{figure}

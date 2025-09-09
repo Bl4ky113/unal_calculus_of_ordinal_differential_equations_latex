@@ -1,0 +1,27 @@
+\item \(\fder[y]{x} = \frac{x}{y}\); \(\ffunc{y}{0} = -1\). \\ 
+    Primero, note que esta ecuación diferencial de primer orden, no lineal. Pero es separable, 
+    permitiendonos obtener una solución general respecto a una constante \(\fintc\).
+    \[
+        \begin{aligned}
+            \fder[y]{x} = \frac{x}{y} 
+                &\Rightarrow \int ydy = \int xdx \\
+                &\Rightarrow \frac{y^2}{2} = \frac{x^2}{2} \\
+                &\Rightarrow y^2 = x^2 + \fintc \\
+                &\Rightarrow y = \pm \sqrt{x + \fintc} \\
+        \end{aligned}
+    \]
+    Si \(\ffunc{y}{0} = -1\), entonces \(-1 = \pm \sqrt{\fintc}\), pero como \(\sqrt{\fintc} \geq 0\), 
+    entonces debemos elegir el signo negativo de la expresión, obteniendo
+    \(-1 = - \sqrt{\fintc} \Rightarrow \fintc = 1\) y tenemos como solución \(y = -\sqrt{x^2 + 1}\).   
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.2\textheight
+        ]{./src/pt1_3_14.png}
+        \caption{Gráfica de la \emph{EDO} $\frac{dy}{dx} = \frac{x}{y}$; 
+            en negro el campo de direcciones;
+            en verde la recta solución del \emph{P.V.I} dado; 
+            en azul otras rectas soluciones de la \emph{EDO};
+            en naranja isóclinas de la \emph{EDO}.
+        }
+    \end{figure}
