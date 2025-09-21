@@ -1,0 +1,26 @@
+\documentclass{article}
+
+%\def\TemplatePath{./}
+\def\TemplatePath{~/.local/share/latex/} 
+
+\usepackage{unal-template}
+    \usepackage{unal-template-calculus}
+
+\usepackage{siunitx}
+
+\def\MyClass{Cálculo de Ecuaciones Diferenciales Ordinarias}
+\def\MyTitle{Tarea N°2}
+\def\MyAuthor{Martín Steven Hernández Ortiz}
+\def\MyEmail{mahernandezor@unal.edu.co}
+\def\MyDate{\today}
+
+\begin{document}
+    \maketitle[small]
+    \section*{Ecuaciones de \emph{Clairout}}
+    \begin{enumerate}
+        \setcounter{enumi}{9}
+        \input{pt_taller_10.tex}
+    \end{enumerate}
+    \section*{Trayectorias Ortogonales}
+    \input{pt_trayectorias_ortogonales.tex}
+\end{document}
