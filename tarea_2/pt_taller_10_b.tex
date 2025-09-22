@@ -1,1 +1,79 @@
-\item \(y = xy' + \left(1 + \left(y'\right){}^2\right)^{\frac{1}{2}}\).
+\item \(y = xy' + \left(1 + \left(y'\right)^{2}\right)^{\frac{1}{2}}\).
+    \[
+        \begin{aligned}
+            y &= xy' + \left(1 + \left(y'\right)^{2}\right)^{\frac{1}{2}} \\
+            \Rightarrow
+                y &= x\fder[y]{x} + \sqrt{1 + \left(\fder[y]{x}\right)^2}; 
+                \hspace{1cm}
+                \ffunc{f}{x} = \sqrt{1 + x^2} \\
+            \Rightarrow
+                \fder[y]{x} &= \fder[y]{x} + \fder[y]{x}[2] + \frac{0 + 2\fder[y]{x}\fder[y]{x}[2]}{2\sqrt{1 + \left(\fder[y]{x}\right)^2}} \\
+            \Rightarrow
+                0 &= x\fder[y]{x}[2] + \frac{\fder[y]{x}\fder[y]{x}[2]}{\sqrt{1 + \left(\fder[y]{x}\right)^2}} \\
+            \Rightarrow
+                0 &= \left(x + \frac{\fder[y]{x}}{\sqrt{1 + \left(\fder[y]{x}\right)^2}}\right)\fder[y]{x}[2] \\
+        \end{aligned}
+    \]
+    Primero veamos si \(0 = x + \frac{\fder[y]{x}}{\sqrt{1 + \left(\fder[y]{x}\right)^2}}\), para obtener la \emph{solución singular}.
+    \[
+        \begin{aligned}
+            &0 = x + \frac{\fder[y]{x}}{\sqrt{1 + \left(\fder[y]{x}\right)^2}} \\
+            \Rightarrow &
+                x = - \frac{\fder[y]{x}}{\sqrt{1 + \left(\fder[y]{x}\right)^2}} \\
+            \Rightarrow &
+                -x\sqrt{1 + \left(\fder[y]{x}\right)^2} = \fder[y]{x} \\
+        \end{aligned}
+        \hspace{1cm}
+        \begin{aligned}
+            \Rightarrow &
+                x^2\left(1 + \left(\fder[y]{x}\right)^2\right) = \left(\fder[y]{x}\right)^{2} \\
+            \Rightarrow &
+                x^2 + x^2\left(\fder[y]{x}\right)^2 = \left(\fder[y]{x}\right)^{2} \\
+            \Rightarrow &
+                x^2 = \left(\fder[y]{x}\right)^{2} - x^{2}\left(\fder[y]{x}\right)^2 \\
+            \Rightarrow &
+                x^2 = \left(\fder[y]{x}\right)^{2}\left(1 - x^2\right) \\
+            \Rightarrow &
+                \frac{x^2}{1 - x^2} = \left(\fder[y]{x}\right)^{2} \\
+            \Rightarrow &
+                \frac{x^2}{1 - x^2} + \frac{1 - x^2}{1 - x^2} = 1 + \left(\fder[y]{x}\right)^{2}\\
+            \Rightarrow &
+                \frac{1}{1 - x^2} = 1 + \left(\fder[y]{x}\right)^{2}\\
+            \Rightarrow &
+                \frac{1}{\sqrt{1 - x^2}} = \sqrt{1 + \left(\fder[y]{x}\right)^{2}}\\
+        \end{aligned}
+    \]
+    Note que al reemplazar \(\fder[y]{x}\) con \(-x\sqrt{1 + \left(\fder[y]{x}\right)^2}\) queda en terminos de \(\sqrt{1 + \left(\fder[y]{x}\right)^{2}}\), 
+    entonces es necesario encontrar una equivalencia a esta expresión en solo terminos de \(x\), o constante, pero en general poder evitar tener a algún \(\fder[y]{x}\) 
+    en la expresión que obtengamos. \\
+    Luego de obtener ambas expresiones, podemos reemplazar en la ecuación original.
+    \[
+        \begin{aligned}
+            &y = x\fder[y]{x} + \sqrt{1 + \left(\fder[y]{x}\right)^2} \\
+            \Rightarrow
+                &y = x\left(-x\sqrt{1 + \left(\fder[y]{x}\right)^{2}}\right) + \sqrt{1 + \left(\fder[y]{x}\right)^2} \\
+            \Rightarrow
+                &y = -\frac{x^2}{\sqrt{1 - x^2}} + \frac{1}{\sqrt{1 - x^2}}
+                = \frac{1 - x^2}{\sqrt{1 - x^2}}
+                = \sqrt{1 - x^2} \\
+            \Rightarrow 
+                &y = \sqrt{1 - x^2}
+        \end{aligned}
+    \]
+    Ahora, encontremos la ecuación de las \emph{Familias de líneas rectas solución}. 
+    Si \(\fder[y]{x}[2] = 0\), entonces \(\fder[y]{x} = \fconstc\), luego
+    \[
+        y = xy' + \sqrt{1 + \left(y'\right)^2}
+        \Rightarrow
+        y = \fconstc{} x + \sqrt{1 + \fconstc^2}
+    \]
+    Concluyendo que la \emph{solución singular} es \(y = \sqrt{1 - x^2}\) 
+    y la ecuación de las \emph{Familias de líneas rectas solución} es \(y = \fconstc x + \sqrt{1 + \fconstc^2}\).
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.3\textheight
+        ]{./src/pt_10_b.png}
+        \caption{Gráfica de la solución singular y familia de líneas rectas solución de $y = xy' + \left(1 + \left(y'\right)^{2}\right)^{\frac{1}{2}}$}
+    \end{figure}
+

@@ -1,1 +1,54 @@
-\item \(y = x + \fintc e^{-x}\).
+\item \(y = x + \fconstc e^{-x}\). \\
+    Primero, igualamos a \(\fconstc e^{-x}\) para poder eliminarlo
+    \(
+        y = x + \fconstc{}e^{-x} 
+        \Rightarrow
+        \fconstc{}e^{-x} = y - x
+    \).
+    Luego, en la ecuación original, derivamos respecto a \(x\).
+    \(
+        \fder[y]{x} = 1 - \fconstc{}e^{-x} = 1 + x - y
+    \). 
+    Ahora, dado \(x - y \neq -1\), \(\frac{1}{\left(1 + x - y\right)}\) existe y 
+    podemos calcular la pendiente de las trayectorias ortogonales.
+    \[
+        \begin{aligned}
+                & \fder[y]{x} = -\frac{1}{1 +x -y} \\
+            \Rightarrow
+                & \fder[x]{y} = y - x - 1 \\
+            \Rightarrow
+                & \fder[x]{y} + x = y - 1 
+        \end{aligned}
+    \]
+    la cual es una ecuación diferencial lineal de primer grado en su forma canónica, 
+    luego su factor integrante es \(\ffunc{\mu}{y} = e^{\int dy} = e^y\). Y las trayectorias ortogonales es
+    \[
+        \begin{aligned}
+            x
+                &= e^{-y}\left(\int e^y\left(y - 1\right) dy + \fconstk\right) \\
+                &= e^{-y}\left(\int y e^y dy - \int e^y dy + \fconstk\right)
+        \end{aligned}
+        \hspace{1cm}
+        \begin{aligned}
+            &\text{Sean } u = y \Rightarrow du = dy, \\
+            &\text{y } dv = e^y dy \Rightarrow v = e^y \\
+            \int y e^y dy 
+            &= ye^y - \int e^{y}dy \\
+            &= ye^{y} - e^{y} + \fconstk = e^{y}\left(y - 1\right) + \fconstk
+        \end{aligned}
+    \]
+    \[
+        \begin{aligned}
+            x
+                &= e^{-y}\left(\int y e^y dy - \int e^y dy + \fconstk\right) \\
+                &= e^{-y}\left(e^{y}\left(y - 1\right) - e^y + \fconstk\right) \\
+                &= y - 2 + e^{-y}\fconstk \\
+        \end{aligned}
+    \]
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.3\textheight
+        ]{./src/pt_trayectoria_ortogonal_a.png}
+        \caption{Gráfica de la familia funciones, rojo, $ y = x + \fconstc e^{-x}$ y su trayectoria ortogonal, azul, $ x = y - 2 + \fconstk e^{-y}$.}
+    \end{figure}

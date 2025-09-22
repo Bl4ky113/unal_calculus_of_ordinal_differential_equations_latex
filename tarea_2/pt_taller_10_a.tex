@@ -1,1 +1,46 @@
-\item \(y + \left(y'\right){}^2 = xy'\).
+\item \(y + \left(y'\right)^{2} = xy'\). \\
+    \[
+        \begin{aligned}
+            &y + \left(y'\right){}^2 = xy'
+                & \text{Llevemos la expresión a la forma de Clairout.} \\
+            \Rightarrow & 
+                y = x\fder[y]{x} - \left(\fder[y]{x}\right)^{2}
+                & \text{Derivamos respecto a \(x\)};
+                \hspace{0.5cm}
+                \ffunc{f}{x} = -x^2\\
+            \Rightarrow & 
+                \fder[y]{x} = \fder[y]{x} + x\fder[y]{x}[2] - 2\fder[y]{x}\fder[y]{x}[2]
+                & \text{Simplificamos y agrupamos respecto a \(\fder[y]{x}[2]\)} \\
+            \Rightarrow & 
+                0 = \left(x - 2\fder[y]{x}\right)\fder[y]{x}[2] \\
+        \end{aligned}
+    \]
+    Entonces \(x - 2\fder[y]{x} = 0\), lo que implica que \(\fder[y]{x} = \frac{x}{2}\), 
+    o \(\fder[y]{x}[2] = 0\), es decir \(\fder[y]{x} = \fconstc\). 
+    Primero, reemplacemos a \(\fder[y]{x}\) en \(y + \left(\fder[y]{x}\right)^2 = x\fder[y]{x}\) con \(\frac{x}{2}\), 
+    para así obtener la \emph{solucíon singular}.
+    \[
+        \begin{aligned}
+            y = x\left(\frac{x}{2}\right) - \left(\frac{x}{2}\right)^{2}
+            \Rightarrow
+                y = \frac{x^2}{2} - \frac{x^2}{4}
+            \Rightarrow
+                y = \frac{x^2}{4}
+        \end{aligned}
+    \]
+    Ahora, reemplazamos a \(\fder[y]{x}\) por \(\fconstc\), para obtener la \emph{familia de líneas rectas solución}.
+    \[
+        \begin{aligned}
+            y = x\fconstc - \fconstc{}^{2}
+            \Rightarrow
+            y = \left(x - \fconstc\right)\fconstc
+        \end{aligned}
+    \]
+    Concluyendo que la solución singular es \(y = \frac{x^2}{4}\) y la familia de líneas rectas solución es \(y = \left(x - \fconstc\right)\fconstc\).
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.3\textheight
+        ]{./src/pt_10_a.png}
+        \caption{Gráfica de la solución singular y familia de líneas rectas solución de $y = xy' -\left(y'\right)^2$}
+    \end{figure}

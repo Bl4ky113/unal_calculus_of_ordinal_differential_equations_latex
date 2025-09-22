@@ -1,1 +1,124 @@
-\item \(x^2 + xy + y^2 = \fintc{}^2\) para \(\fintc{} > 0\).
+\item \(x^2 + xy + y^2 = \fconstc{}^2\) para \(\fintc{} > 0\). \\
+    Primero, derivemos la ecuación respecto a \(x\), y despejemos a \(\fder[y]{x}\):
+    \[
+        x^2 + xy + y^2 = \fconstc{}^2
+        \Rightarrow
+        2x + y + x\fder[y]{x} + 2y\fder[y]{x} = 0
+        \Rightarrow
+        \left(x + 2y\right)\fder[y]{x} = -2x - y
+        \Rightarrow
+        \fder[y]{x} = \frac{-2x - y}{x + 2y}
+    \]
+    Como ya se elimino a \(\fconstc\) de la ecuación podemos directamente tomar la inversa multiplicativa negativa de la pendiende
+    para obtener la pendiente de las trayectorias ortogonales.
+    \[
+        \begin{aligned}
+            \fder[y]{x} 
+                &= -\frac{x + 2y}{-2x - y} \\
+                &= \frac{x + 2y}{2x + y} \\
+                &= \ffunc{f}{x,y}
+        \end{aligned}
+    \]
+    Ahora, veamos que esta ecuación diferencial es una ecuación homogénea, entonces
+    \[
+        \begin{aligned}
+            \ffunc{f}{tx,ty} 
+                &= \frac{tx + 2ty}{2tx + yt} \\
+                &= \frac{t\left(x + 2y\right)}{t\left(2x + y\right)} \\
+                &= \frac{x + 2y}{2x + y} \\
+                &= t^{\alpha} \ffunc{f}{x,y};
+                    \hspace{1cm} \alpha = 0\\
+        \end{aligned}
+    \]
+    Luego, sea \(u = \frac{y}{x} \Rightarrow \fder[y]{x} = u + x\fder[u]{x}, \text{y } \ffunc{f}{x,y} = \ffunc{f}{1, u}\), entonces
+    \[
+        \begin{aligned}
+            & u + x \fder[u]{x} = \frac{1 + 2u}{2 + u} \\
+            \Rightarrow
+                & x \fder[u]{x} 
+                    = \frac{1 + 2u}{2 + u} - u 
+                    = \frac{1 + 2u -2u - u^2}{2 + u} 
+                    = \frac{1 - u^2}{2 + u} \\
+            \Rightarrow
+                & \int \frac{2 + u}{1 - u^2}du = \int \frac{dx}{x} \\
+        \end{aligned}
+    \]
+    Separemos la fracción \(\frac{2 + u}{1 - u^2}\) mediante fracciones parciales
+    \[
+        \begin{aligned}
+            &\frac{2 + u}{\left(1 - u\right)\left(1 + u\right)} 
+                = \frac{A}{1 - u} + \frac{B}{1 + u} \\
+            &\Rightarrow
+                2 + u = A\left(1 + u\right) + B\left(1 - u\right) \\
+            &\Rightarrow
+                2 + u = A + Au + B - uB \\
+        \end{aligned}
+    \]
+    Luego, con la matriz de coeficientes de \(A\) y \(B\)
+    \[
+        \fcoemat{cc|c}{
+            1, 1, 2;
+            1, -1, 1
+        } 
+        \sim
+        \fcoemat{cc|c}{
+            1, 1, 2;
+            0, 1, \frac{1}{2}
+        } 
+        \sim
+        \fcoemat{cc|c}{
+            1, 0, \frac{3}{2};
+            0, 1, \frac{1}{2}
+        } 
+    \]
+    Entonces, como \(A = \frac{3}{2}\) y \(B = \frac{1}{2}\), 
+    \(
+        \frac{2 + u}{\left(1 - u\right)\left(1 + u\right)}
+        =
+        \frac{3}{2 - 2u} + \frac{1}{2 + 2u}
+    \),
+    ahora, continuando con nuestra integral.
+    \[
+        \begin{aligned}
+            \int \frac{2 + u}{\left(1 - u\right)\left(1 + u\right)} du 
+                &= \frac{3}{2}\int \frac{du}{1 - u} + \frac{1}{2}\int \frac{du}{1 + u} \\
+                \text{Sean } 
+                    v &= 1 - u \Rightarrow dv = -du \\
+                    w &= 1 + u \Rightarrow dw = du \\
+                &\phantom{=} -\frac{3}{2}\int \frac{dv}{v} + \frac{1}{2}\int \frac{dw}{w} \\
+                &= -\frac{3}{2}\flna{1 - u} + \frac{1}{2}\flna{1 + u} + \fconstk \\
+        \end{aligned}
+    \]
+    Volviendo a nuestra ecuación
+    \[
+        \begin{aligned}
+            &\int \frac{2 + u}{1 - u^2}du = \int \frac{dx}{x} \\
+            \Rightarrow
+                & -\frac{3}{2}\flna{1 - u} + \frac{1}{2}\flna{1 + u} = \flna{x} + \fconstk \\
+            \Rightarrow
+                & \flna{1 + u} -3\flna{1 - u} = 2\flna{x} + \fconstk \\
+            \Rightarrow
+                & \flna{\frac{1 + u}{\left(1 - u\right)^{3}}} = \flna{x^2} + \fconstk \\
+            \Rightarrow
+                & \frac{1 + u}{\left(1 - u\right)^{3}} = \fconstk{}x^2 \\
+        \end{aligned}
+        \hspace{1cm}
+        \begin{aligned}
+            \Rightarrow
+                & \frac{1 + \frac{y}{x}}{\left(1 - \frac{y}{x}\right)^{3}} = \fconstk{}x^2 \\
+            \Rightarrow
+                & \frac{\frac{x + y}{x}}{\left(\frac{x - y}{x}\right)^{3}} = \fconstk{}x^2 \\
+            \Rightarrow
+                & \frac{x^3\left(x + y\right)}{x^3\left(x - y\right)^{3}} = \fconstk{} \\
+            \Rightarrow
+                & \frac{x + y}{\left(x - y\right)^{3}} = \fconstk{}
+        \end{aligned}
+    \]
+    Obteniendo así la trayectorias ortogonales a nuestra familia de funciones \(x + y = \fconstk\left(x - y\right)^3\).
+    \begin{figure}[!h]
+        \centering{}
+        \includegraphics[
+            height=0.25\textheight
+        ]{./src/pt_trayectoria_ortogonal_b.png}
+        \caption{Gráfica de la familia funciones, rojo, $ x^2 + xy + y^2 = \fconstc^2 $ y su trayectoria ortogonal, azul, $x + y = \fconstk\left(x - y\right)^3$.}
+    \end{figure}
